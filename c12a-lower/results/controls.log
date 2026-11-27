@@ -1,0 +1,32 @@
+genuine: [(0, 'PASS (flint/Arb): beta_2 >= 80377/125000 = 0.643016'), (0, 'PASS (mpmath.iv): beta_2 >= 80377/125000 = 0.643016')]
+m_claim_above_certified      REJECTED by both
+    flint  rc=1 FAIL: bound [0.64301647210601955890651159229061504913511684733523961528 +/- 1.20e-57] does not reach claim 643017/1000000
+    mpmath rc=1 FAIL: claim not reached
+m_claim_above_true_value     REJECTED by both
+    flint  rc=1 FAIL: bound [0.64301647210601955890651159229061504913511684733523961528 +/- 1.20e-57] does not reach claim 6431/10000
+    mpmath rc=1 FAIL: claim not reached
+m_cell_bound_too_small       REJECTED by both
+    flint  rc=1 FAIL: cell 4037 [891181/2000000,445647/1000000]: certified integral bound [4.960534462134261250241320543586678916071338768703643527e-5 +/- 3.08e-60] e
+    mpmath rc=1 FAIL: cell 4037: interval bound [0.00004960534679607003335980989315210609669239257135558152, 0.0000496053467960700333598098931521060966923925713607182
+m_wrong_poisson_case         REJECTED by both
+    flint  rc=1 FAIL: cell 4000 [887/2000,887113/2000000] labelled L10 is not inside that piece
+    mpmath rc=1 FAIL: cell 4000 [887/2000,887113/2000000] is not contained in a piece labelled L10
+m_all_cases_dropped          REJECTED by both
+    flint  rc=1 FAIL: cell 2000 [887/4000,1774887/8000000] labelled L00 is not inside that piece
+    mpmath rc=1 FAIL: cell 2000 [887/4000,1774887/8000000] is not contained in a piece labelled L00
+m_missing_tail               REJECTED by both
+    flint  rc=1 FAIL: partition stops at 399113/400000 < 1
+    mpmath rc=1 FAIL: cells cover only [0,399113/400000]
+m_gap                        REJECTED by both
+    flint  rc=1 FAIL: cell 5000 does not continue the partition (1000113/2000000 after 1/2)
+    mpmath rc=1 FAIL: gap or overlap at cell 5000
+m_straddle                   REJECTED by both
+    flint  rc=1 FAIL: cell 3999 [3547113/8000000,887113/2000000] labelled L11 is not inside that piece
+    mpmath rc=1 FAIL: cell 3999 [3547113/8000000,887113/2000000] is not contained in a piece labelled L11
+m_lambda_changed             REJECTED by both
+    flint  rc=1 FAIL: cell 1984 [27497/125000,352139/1600000] labelled C10 is not inside that piece
+    mpmath rc=1 FAIL: cell 1984 [27497/125000,352139/1600000] is not contained in a piece labelled C10
+m_lambda_out_of_range        REJECTED by both
+    flint  rc=1 FAIL: lambda must lie in [1/2,1)
+    mpmath rc=1 FAIL: lambda must lie in [1/2,1)
+ALL CONTROLS OK

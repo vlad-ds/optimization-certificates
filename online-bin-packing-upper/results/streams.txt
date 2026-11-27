@@ -1,0 +1,6 @@
+harmonic phases (OPT=384) 1536 items 604 bins weight floor 605 additive allowance ceiling 285
+threshold stress 2800 items 791 bins weight floor 792 additive allowance ceiling 334
+uniform 2000 items 1266 bins weight floor 1296 additive allowance ceiling 7763
+tiny bands 2300 items 142 bins weight floor 50 additive allowance ceiling 456
+endpoints 4432 items 1563 bins weight floor 1069 additive allowance ceiling 11997
+reverse endpoints 4432 items 1573 bins weight floor 1271 additive allowance ceiling 11997

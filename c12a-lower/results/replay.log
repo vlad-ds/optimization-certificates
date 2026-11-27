@@ -1,0 +1,77 @@
+== results/cert_main_0.643016.json
+cells=10000 lambda=1113/2000 J<= 0.274544346047 (listed);  own enclosure sum [0.274544237671959215270050038431509922848419874858367353509 +/- 4.53e-58]
+B(lambda) >= [0.643016472106019558906511592290615049135116847335239615279 +/- 2.99e-58]
+PASS (flint/Arb): beta_2 >= 80377/125000 = 0.643016
+cells=10000 lambda=1113/2000 J<= 0.274544346047 (listed);  own interval sum 0.274544264453
+B(lambda) in [0.6430164721060195589065115922906150491351168473334717, 0.6430164721060195589065115922906150491351168473375771]
+PASS (mpmath.iv): beta_2 >= 80377/125000 = 0.643016
+== results/cert_calib_half_0.6303.json
+cells=4000 lambda=1/2 J<= 0.225040291127 (listed);  own enclosure sum [0.225039646513889122451174135022013329423331800202382123800 +/- 3.53e-58]
+B(lambda) >= [0.630376884329150655638731067866788921070855086162609631938 +/- 1.98e-58]
+PASS (flint/Arb): beta_2 >= 6303/10000 = 0.6303
+cells=4000 lambda=1/2 J<= 0.225040291127 (listed);  own interval sum 0.225039806118
+B(lambda) in [0.6303768843291506556387310678667889210708550861622522, 0.6303768843291506556387310678667889210708550861629364]
+PASS (mpmath.iv): beta_2 >= 6303/10000 = 0.6303
+== negative controls
+genuine: [(0, 'PASS (flint/Arb): beta_2 >= 80377/125000 = 0.643016'), (0, 'PASS (mpmath.iv): beta_2 >= 80377/125000 = 0.643016')]
+m_claim_above_certified      REJECTED by both
+    flint  rc=1 FAIL: bound [0.64301647210601955890651159229061504913511684733523961528 +/- 1.20e-57] does not reach claim 643017/1000000
+    mpmath rc=1 FAIL: claim not reached
+m_claim_above_true_value     REJECTED by both
+    flint  rc=1 FAIL: bound [0.64301647210601955890651159229061504913511684733523961528 +/- 1.20e-57] does not reach claim 6431/10000
+    mpmath rc=1 FAIL: claim not reached
+m_cell_bound_too_small       REJECTED by both
+    flint  rc=1 FAIL: cell 4037 [891181/2000000,445647/1000000]: certified integral bound [4.960534462134261250241320543586678916071338768703643527e-5 +/- 3.08e-60] e
+    mpmath rc=1 FAIL: cell 4037: interval bound [0.00004960534679607003335980989315210609669239257135558152, 0.0000496053467960700333598098931521060966923925713607182
+m_wrong_poisson_case         REJECTED by both
+    flint  rc=1 FAIL: cell 4000 [887/2000,887113/2000000] labelled L10 is not inside that piece
+    mpmath rc=1 FAIL: cell 4000 [887/2000,887113/2000000] is not contained in a piece labelled L10
+m_all_cases_dropped          REJECTED by both
+    flint  rc=1 FAIL: cell 2000 [887/4000,1774887/8000000] labelled L00 is not inside that piece
+    mpmath rc=1 FAIL: cell 2000 [887/4000,1774887/8000000] is not contained in a piece labelled L00
+m_missing_tail               REJECTED by both
+    flint  rc=1 FAIL: partition stops at 399113/400000 < 1
+    mpmath rc=1 FAIL: cells cover only [0,399113/400000]
+m_gap                        REJECTED by both
+    flint  rc=1 FAIL: cell 5000 does not continue the partition (1000113/2000000 after 1/2)
+    mpmath rc=1 FAIL: gap or overlap at cell 5000
+m_straddle                   REJECTED by both
+    flint  rc=1 FAIL: cell 3999 [3547113/8000000,887113/2000000] labelled L11 is not inside that piece
+    mpmath rc=1 FAIL: cell 3999 [3547113/8000000,887113/2000000] is not contained in a piece labelled L11
+m_lambda_changed             REJECTED by both
+    flint  rc=1 FAIL: cell 1984 [27497/125000,352139/1600000] labelled C10 is not inside that piece
+    mpmath rc=1 FAIL: cell 1984 [27497/125000,352139/1600000] is not contained in a piece labelled C10
+m_lambda_out_of_range        REJECTED by both
+    flint  rc=1 FAIL: lambda must lie in [1/2,1)
+    mpmath rc=1 FAIL: lambda must lie in [1/2,1)
+ALL CONTROLS OK
+== checksums
+PROOF.md: OK
+README.md: OK
+verify/controls.py: OK
+verify/verify_flint.py: OK
+verify/verify_mpmath.py: OK
+verify/replay.sh: OK
+src/calibrate.py: OK
+src/derivative_check.py: OK
+src/empirical.py: OK
+src/formula1d.py: OK
+src/formula_r2.py: OK
+src/make_cert.py: OK
+src/mc_big.py: OK
+src/two_opt.c: OK
+results/calibration.json: OK
+results/cert_calib_half_0.6303.json: OK
+results/cert_main_0.643016.json: OK
+results/controls.log: OK
+results/derivative_check.log: OK
+results/empirical.json: OK
+results/empirical.log: OK
+results/make_cert_calib.log: OK
+results/make_cert_main.log: OK
+results/mc_big.log: OK
+results/verify_flint_calib_half_0.6303.log: OK
+results/verify_flint_main_0.643016.log: OK
+results/verify_mpmath_calib_half_0.6303.log: OK
+results/verify_mpmath_main_0.643016.log: OK
+REPLAY OK

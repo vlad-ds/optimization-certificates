@@ -11,6 +11,8 @@ Verified certificates, independent checkers, and formal proofs for entries in [t
 | **1d** (Signed autoconvolution, upper) | `C₁d ≤ 19291150480085680495421615589274176716800 / 13292279957849158449339313585182370853769 = 1.4513048582530161...` | 1,638,400-cell witness plus 204,800-cell witnesses refined from PR #411; dual exact integer checks (`python-flint` `fmpz_poly` + C 4-prime 64-bit NTT/CRT) + negative controls | [`c1d-upper/`](c1d-upper/) |
 | **1d** (Signed autoconvolution, lower) | `C₁d ≥ 32/25 = 1.28` (standalone) and `1000000000081 / 750000000000 = 4/3 + 1.08e-10` (extending Tomar `4/3`) | Adaptive 673-contour LP duals (`32/25` standalone), single-contour barrier `[1.20390, 1.20396]`, and two-frequency exact-moment mass-removal transfer above `4/3`; dual Arb and `mpmath.iv` checks + negative controls | [`c1d-lower/`](c1d-lower/) |
 | **47a** (Centered square maximal, upper) | `C₄₇ = c₂ < 3590869 / 1000000 = 3.590869` (certified half-mass `3.5908688314921346...`) | Exact `1000000/1000099` rescaling of Tomar's spline + radial kernel; dual Arb and `mpmath.iv` continuum verification across `26,313` / `33,769` operator boxes, 9 direct quadrature checks (`< 1e-56`), and 8 negative controls | [`c47-upper/`](c47-upper/) |
+| **12a** (`β₂`, BHH Euclidean TSP, lower) | `β₂ ≥ 80377 / 125000 = 0.643016` (certified `≥ 0.643016472106...` at `λ = 1113/2000`; `0.6303` at `λ = 1/2`) | Unconstrained Lagrangian dual of degree-2 constraints with `u_x = λ r₂(x)` on an infinite Poisson process, boundary-free window argument, exact reduction to a 5-piece 1D integral on 10,000 cells; dual `python-flint` Arb (192-bit) and `mpmath.iv` (160-bit) verifiers + 10 negative controls | [`c12a-lower/`](c12a-lower/) |
+| **Online Bin Packing** (1D deterministic, upper) | `R_∞ ≤ 551086858357980183220575410641104137553606156343 / 349643764556444183262297745281231679650741733938 < 1.5761380989` (additive constant `≤ 12,054`) | Refined Advanced Harmonic with 452 regular size boundaries and 76 independently balanced tiny-item pools below `1/43`; dual exact rational Python `Fraction` and C/GMP verifiers across 947 scenarios (zero fixed-table LP gap), 402/402 calibration against Balogh et al. 2018 & Martin 2026, 6 simulation streams, and 5 negative controls | [`online-bin-packing-upper/`](online-bin-packing-upper/) |
 
 ## Dependencies
 
@@ -19,5 +21,7 @@ Most scripts use only the Python 3 standard library. The interval-arithmetic and
 ```sh
 pip install numpy mpmath python-flint==0.9.0
 ```
+
+The C verifier in `online-bin-packing-upper/` additionally requires a C compiler (`cc`) and GMP (`libgmp`).
 
 Every `SHA256SUMS` file can be verified from its package subdirectory with `shasum -a 256 -c SHA256SUMS` (or `sha256sum -c SHA256SUMS`).

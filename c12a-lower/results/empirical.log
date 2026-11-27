@@ -1,0 +1,6 @@
+Running HiGHS 1.16.0 (git hash: f3f113d): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+{"n": 5000, "torus": true, "seed": 1, "dual_lam_r2": 0.6450124034955264, "frac2match": 0.6856061797509335, "two_factor": 0.6900807448051366, "two_factor_dual_bound": 0.6900803426526206, "subtour_component_LP": 0.7057175422429703, "subtour_rounds": 9, "subtour_cuts": 716, "two_opt_tour": 0.76187626032884, "seconds": 71.1}
+{"n": 20000, "torus": true, "seed": 2, "dual_lam_r2": 0.6439422048814273, "frac2match": 0.684623385224846, "subtour_component_LP": 0.7054012524052137, "subtour_rounds": 8, "subtour_cuts": 3035, "two_opt_tour": 0.76735482701155, "seconds": 15.8}
+{"n": 10000, "torus": false, "seed": 3, "dual_lam_r2": 0.6469069344588053, "frac2match": 0.6891628365802532, "two_factor": 0.6942832792329062, "two_factor_dual_bound": 0.6941360529271138, "subtour_component_LP": 0.7113431280603487, "subtour_rounds": 7, "subtour_cuts": 1607, "two_opt_tour": 0.7817598131136501, "seconds": 604.9}
+{"n": 40000, "torus": false, "seed": 4, "dual_lam_r2": 0.6448717868019866, "frac2match": 0.6858875657412159, "subtour_component_LP": 0.7073665459215165, "subtour_rounds": 10, "subtour_cuts": 6013, "two_opt_tour": 0.769357878363125, "seconds": 68.4}

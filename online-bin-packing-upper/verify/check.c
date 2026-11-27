@@ -1,0 +1,496 @@
+/* Independent exact AH verifier. Compile as C11 with libgmp.
+ * Fill a bin one item at a time in nonincreasing surplus-density order.
+ * Each recursion level fixes the next item and permits further copies.
+ */
+#include <stdio.h>
+#include <gmp.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdbool.h>
+
+#define LIMIT 1024
+#define NEED(p, msg)                                                                               \
+    do {                                                                                           \
+        if (!(p)) {                                                                                \
+            fprintf(stderr, "reject: %s\n", msg);                                                  \
+            exit(1);                                                                               \
+        }                                                                                          \
+    } while (0)
+typedef mpq_ptr Q;
+static mpq_t *blocks[1024];
+static size_t used, initialized;
+static Q fresh(void) {
+    size_t n = used++, block = n / 1024;
+    NEED(block < 1024, "arithmetic workspace");
+    if (!blocks[block])
+        blocks[block] = calloc(1024, sizeof(mpq_t));
+    Q q = blocks[block][n % 1024];
+    if (n >= initialized) {
+        mpq_init(q);
+        initialized++;
+    }
+    return q;
+}
+static Q num(long n) {
+    Q q = fresh();
+    mpq_set_si(q, n, 1);
+    return q;
+}
+static Q parse(const char *s) {
+    Q q = fresh();
+    NEED(!mpq_set_str(q, s, 10) && mpz_sgn(mpq_denref(q)) > 0, "rational");
+    mpq_canonicalize(q);
+    return q;
+}
+static Q add(Q a, Q b) {
+    Q q = fresh();
+    mpq_add(q, a, b);
+    return q;
+}
+static Q sub(Q a, Q b) {
+    Q q = fresh();
+    mpq_sub(q, a, b);
+    return q;
+}
+static Q mul(Q a, Q b) {
+    Q q = fresh();
+    mpq_mul(q, a, b);
+    return q;
+}
+static Q divide(Q a, Q b) {
+    Q q = fresh();
+    NEED(mpq_sgn(b), "zero divisor");
+    mpq_div(q, a, b);
+    return q;
+}
+static int cmp(Q a, Q b) { return mpq_cmp(a, b); }
+static Q zero, one, half, third, reserve[3];
+static Q edge[LIMIT], share[LIMIT][64], band[LIMIT], cuts[2 * LIMIT];
+static int E, L, bands, countcuts;
+static Q minload, layerfloor[LIMIT], layerfill[LIMIT];
+static int layers;
+static FILE *input(const char *path) {
+    FILE *f = fopen(path, "r");
+    NEED(f, "input file");
+    return f;
+}
+static void include(Q v) {
+    if (cmp(v, half) > 0)
+        v = sub(one, v);
+    int i = 0;
+    while (i < countcuts && cmp(cuts[i], v) < 0)
+        i++;
+    if (i < countcuts && !cmp(cuts[i], v))
+        return;
+    NEED(countcuts < 2 * LIMIT, "too many cuts");
+    memmove(cuts + i + 1, cuts + i, (countcuts - i) * sizeof(Q));
+    cuts[i] = v;
+    countcuts++;
+}
+static void readmodel(char **args) {
+    char buf[2048];
+    int j, i, rc;
+    FILE *f = input(args[1]);
+    while ((rc = fscanf(f, "%d %2047s", &j, buf)) == 2) {
+        NEED(j == E && E < LIMIT - 1, "boundary index");
+        edge[E] = parse(buf);
+        if (E)
+            NEED(cmp(edge[E - 1], edge[E]) > 0, "boundary order");
+        if (!cmp(edge[E], third))
+            L = E;
+        include(edge[E++]);
+    }
+    NEED(rc == EOF && E >= 4 && L > 1 && !cmp(edge[0], one) && !cmp(edge[1], half) &&
+             mpq_sgn(edge[E - 1]) > 0,
+         "class taxonomy");
+    fclose(f);
+    f = input(args[2]);
+    while ((rc = fscanf(f, "%d %d %2047s", &j, &i, buf)) == 3) {
+        NEED(j >= 2 && j <= E && i >= 1 && i < 64 && !share[j][i], "type index");
+        NEED(j < E || i <= 2, "tiny type");
+        Q a = share[j][i] = parse(buf), vol = j == E ? reserve[i] : mul(num(i), edge[j - 1]);
+        NEED(mpq_sgn(a) > 0 && cmp(vol, one) <= 0, "container or share");
+        include(vol);
+    }
+    NEED(rc == EOF, "share syntax");
+    fclose(f);
+    for (j = 2; j <= E; j++) {
+        Q sum = num(0);
+        for (i = 1; i < 64; i++)
+            if (share[j][i])
+                mpq_add(sum, sum, share[j][i]);
+        NEED(!cmp(sum, one), "reserve balance");
+        if (j <= L)
+            NEED(share[j][2], "large pair missing");
+    }
+    NEED(share[E][1] && share[E][2], "missing tiny reserve");
+    if (strcmp(args[5], "-")) {
+        f = input(args[5]);
+        while (fscanf(f, "%2047s", buf) == 1) {
+            Q v = parse(buf);
+            NEED(bands < LIMIT - 1 && mpq_sgn(v) > 0 && cmp(v, edge[E - 1]) < 0 &&
+                     (!bands || cmp(v, band[bands - 1]) > 0),
+                 "band order");
+            band[bands++] = v;
+        }
+        fclose(f);
+    }
+    band[bands++] = edge[E - 1];
+    Q cutoff = parse("1/100");
+    minload = num(1);
+    for (i = 0; i < bands; i++) {
+        Q volume = num(0);
+        for (int t = 1; t <= 2; t++) {
+            Q fill = sub(reserve[t], band[i]);
+            if (i && cmp(band[i], cutoff) > 0) {
+                Q ratio = divide(reserve[t], band[i]);
+                mpz_t count;
+                mpz_init(count);
+                mpz_fdiv_q(count, mpq_numref(ratio), mpq_denref(ratio));
+                Q n = fresh();
+                mpq_set_z(n, count);
+                mpz_clear(count);
+                NEED(cmp(mul(n, band[i]), reserve[t]) <= 0, "overfull band");
+                fill = mul(n, band[i - 1]);
+            }
+            NEED(mpq_sgn(fill) > 0 && cmp(fill, reserve[t]) <= 0, "invalid tiny fill");
+            volume = add(volume, mul(fill, share[E][t]));
+        }
+        if (!i || cmp(band[i], cutoff) <= 0 || !cmp(band[i - 1], cutoff)) {
+            layerfloor[layers] = i ? band[i - 1] : zero;
+            layerfill[layers++] = volume;
+        } else if (cmp(volume, layerfill[layers - 1]) < 0)
+            layerfill[layers - 1] = volume;
+        if (cmp(volume, minload) < 0)
+            mpq_set(minload, volume);
+    }
+}
+typedef struct {
+    Q s, w, rate;
+} Item;
+typedef struct {
+    Item data[LIMIT + 2];
+    int n;
+} Family;
+static void push(Family *f, Q size, Q weight) { f->data[f->n++] = (Item){size, weight, NULL}; }
+static int byrate(const void *a, const void *b) {
+    return cmp(((const Item *)b)->rate, ((const Item *)a)->rate);
+}
+static void extend(const Family *f, int first, Q freecap, Q value, Q best) {
+    if (cmp(value, best) > 0)
+        mpq_set(best, value);
+    for (int j = first; j < f->n; j++) {
+        size_t mark = used;
+        Item e = f->data[j];
+        if (cmp(add(value, mul(e.rate, freecap)), best) <= 0) {
+            used = mark;
+            break;
+        }
+        if (cmp(e.s, freecap) < 0)
+            extend(f, j, sub(freecap, e.s), add(value, e.w), best);
+        used = mark;
+    }
+}
+static Q price(Family input, Q capacity, Q density, Q minimum, Q incumbent) {
+    Family *f = &input;
+    int kept = 0;
+    for (int i = 0; i < f->n; i++) {
+        Item e = f->data[i];
+        e.w = sub(e.w, mul(e.s, density));
+        if (mpq_sgn(e.w) <= 0 || cmp(e.s, capacity) >= 0)
+            continue;
+        e.rate = divide(e.w, e.s);
+        f->data[kept++] = e;
+    }
+    qsort(f->data, kept, sizeof(Item), byrate);
+    f->n = 0;
+    for (int i = 0; i < kept; i++) {
+        Item e = f->data[i];
+        bool useful = true;
+        for (int j = 0; j < f->n; j++) {
+            Item better = f->data[j];
+            if (cmp(better.s, e.s) <= 0 && cmp(better.w, e.w) >= 0) {
+                useful = false;
+                break;
+            }
+        }
+        if (useful)
+            f->data[f->n++] = e;
+    }
+    Q best = sub(incumbent, mul(capacity, density));
+    if (mpq_sgn(best) < 0)
+        mpq_set(best, zero);
+    extend(f, 0, sub(capacity, minimum), zero, best);
+    return add(best, mul(capacity, density));
+}
+static Q scenario(Q x, Q y, Q u, Q v, Q w, bool corrupt) {
+    NEED(mpq_sgn(u) >= 0 && cmp(u, v) <= 0 && cmp(v, one) <= 0 && mpq_sgn(w) >= 0 &&
+             cmp(w, one) <= 0,
+         "dual range");
+    int k = 2;
+    while (k < E && cmp(x, edge[k]) < 0)
+        k++;
+    if (k <= L) {
+        Q a = share[k][1] ? share[k][1] : zero, b = share[k][2];
+        NEED(cmp(add(mul(u, add(one, b)), mul(w, a)), one) >= 0, "regular singleton");
+        NEED(cmp(add(v, mul(u, b)), one) >= 0, "convenient pair");
+        NEED(cmp(add(mul(a, v), mul(b, add(add(u, u), sub(one, w)))), one) >= 0, "matched pair");
+    } else
+        NEED(!mpq_sgn(u) && !mpq_sgn(v), "ordinary duals");
+    Family whole = {0}, gap = {0};
+    Q rho = NULL;
+    push(&whole, half, corrupt ? num(2) : w);
+    for (int j = 2; j <= E; j++) {
+        if (k == j && k <= L) {
+            push(&gap, edge[k], u);
+            if (cmp(x, edge[k]) > 0)
+                push(&whole, edge[k], u);
+            push(&whole, x, v);
+            continue;
+        }
+        Q cost = num(0), capacity = num(0);
+        for (int t = 1; t < 64; t++)
+            if (share[j][t]) {
+                Q vol = j == E ? reserve[t] : mul(num(t), edge[j - 1]);
+                Q credit = one;
+                if (cmp(vol, half) > 0 && cmp(sub(one, vol), x) > 0)
+                    credit = w;
+                if (cmp(vol, half) <= 0 && cmp(vol, x) <= 0)
+                    credit = sub(one, w);
+                cost = add(cost, mul(credit, share[j][t]));
+                capacity = add(capacity, mul(num(t), share[j][t]));
+            }
+        if (j == E)
+            rho = divide(cost, minload);
+        else {
+            Q weight = divide(cost, capacity);
+            push(&whole, edge[j], weight);
+            if (j >= k)
+                push(&gap, edge[j], weight);
+        }
+    }
+    NEED(rho && mpq_sgn(rho) >= 0 && cmp(rho, num(2)) <= 0, "tiny density");
+    Q best = num(0), prefix = num(1);
+    for (int group = 0; group < layers; group++) {
+        if (cmp(layerfill[group], prefix) < 0)
+            mpq_set(prefix, layerfill[group]);
+        Q density = divide(mul(rho, minload), prefix);
+        Q v1 = price(whole, one, density, layerfloor[group], best);
+        if (cmp(v1, best) > 0)
+            mpq_set(best, v1);
+        if (cmp(layerfloor[group], y) < 0) {
+            Q v2 = add(one, price(gap, y, density, layerfloor[group], sub(best, one)));
+            if (cmp(v2, best) > 0)
+                mpq_set(best, v2);
+        }
+    }
+    return best;
+}
+/* A direct sum of ordinary-class deficits plus the worst special class. */
+static void print_additive_bound(void) {
+    Q special = num(0);
+    long ordinary = 6 * bands;
+    for (int j = 2; j < E; j++) {
+        if (j <= L) {
+            ordinary += 6;
+            Q extra = num(3);
+            if (share[j][1]) {
+                Q lambda = add(num(5), divide(mul(num(5), share[j][1]), share[j][2]));
+                extra = add(num(8), add(mul(num(2), lambda), divide(lambda, share[j][1])));
+            }
+            if (cmp(extra, special) > 0)
+                mpq_set(special, extra);
+        } else {
+            long largest = 0, types = 0;
+            for (int i = 1; i < 64; i++)
+                if (share[j][i]) {
+                    largest = i;
+                    types++;
+                }
+            ordinary += (1 + largest) * types;
+        }
+    }
+    mpz_t bound;
+    mpz_init(bound);
+    mpz_cdiv_q(bound, mpq_numref(special), mpq_denref(special));
+    mpz_add_ui(bound, bound, ordinary);
+    gmp_printf("additive constant %Zd\n", bound);
+    mpz_clear(bound);
+}
+
+/* Check an LP lower bound by evaluating each asserted affine constraint at
+ * zero and the four unit vectors. Multipliers are read as rationals. */
+typedef struct {
+    char rule[32];
+    int family, entries, id[64], count[64];
+} LowerTerm;
+
+static Q slack(const LowerTerm *t, Q x, Q y, int k, int axis) {
+    Q R = axis == 0 ? one : zero, u = axis == 1 ? one : zero, v = axis == 2 ? one : zero,
+      w = axis == 3 ? one : zero;
+    if (!strcmp(t->rule, "umax"))
+        return sub(one, u);
+    if (!strcmp(t->rule, "vmax"))
+        return sub(one, v);
+    if (!strcmp(t->rule, "wmax"))
+        return sub(one, w);
+    if (!strcmp(t->rule, "uzero") || !strcmp(t->rule, "vzero")) {
+        NEED(k > L, "wrong threshold-domain constraint");
+        return sub(zero, t->rule[0] == 'u' ? u : v);
+    }
+    if (strcmp(t->rule, "pattern")) {
+        NEED(k <= L, "threshold constraint in ordinary scenario");
+        Q a = share[k][1] ? share[k][1] : zero, d = share[k][2];
+        if (!strcmp(t->rule, "order"))
+            return sub(v, u);
+        if (!strcmp(t->rule, "single"))
+            return sub(add(mul(u, add(one, d)), mul(w, a)), one);
+        if (!strcmp(t->rule, "big"))
+            return sub(add(mul(d, u), v), one);
+        if (!strcmp(t->rule, "matched"))
+            return sub(add(mul(a, v), mul(d, add(add(u, u), sub(one, w)))), one);
+        NEED(false, "unknown LP rule");
+    }
+    int group = t->family;
+    bool gap = group >= layers;
+    if (gap)
+        group -= layers;
+    NEED(group >= 0 && group < layers, "invalid pricing family");
+    Q cap = gap ? y : one, remaining = cap;
+    Q cost = gap ? one : zero;
+    for (int pos = 0; pos <= t->entries; pos++) {
+        int j = pos == t->entries ? E : t->id[pos];
+        Q size = NULL, weight = NULL;
+        if (j == -1) {
+            NEED(!gap, "huge proxy in gap");
+            size = half;
+            weight = w;
+        } else if (j == -2) {
+            NEED(k <= L && (gap || cmp(x, edge[k]) > 0), "invalid low proxy");
+            size = edge[k];
+            weight = u;
+        } else if (j == -3) {
+            NEED(k <= L && !gap, "invalid high proxy");
+            size = x;
+            weight = v;
+        } else {
+            NEED(j >= 2 && j <= E && !(k == j && k <= L) && (!gap || j >= k),
+                 "invalid ordinary proxy");
+            NEED((j == E) == (pos == t->entries), "invalid tiny proxy");
+            Q total = num(0), planned = num(0);
+            for (int i = 1; i < 64; i++)
+                if (share[j][i]) {
+                    Q vol = j == E ? reserve[i] : mul(num(i), edge[j - 1]);
+                    Q charge = cmp(vol, half) > 0 ? (cmp(vol, sub(one, x)) >= 0 ? one : w)
+                                                  : (cmp(vol, x) <= 0 ? sub(one, w) : one);
+                    total = add(total, mul(share[j][i], charge));
+                    planned = add(planned, mul(share[j][i], num(i)));
+                }
+            if (j == E) {
+                Q guaranteed = layerfill[0];
+                for (int i = 1; i <= group; i++)
+                    if (cmp(layerfill[i], guaranteed) < 0)
+                        guaranteed = layerfill[i];
+                NEED(cmp(remaining, layerfloor[group]) > 0, "infeasible LP pattern");
+                cost = add(cost, mul(remaining, divide(total, guaranteed)));
+                break;
+            }
+            size = edge[j];
+            weight = divide(total, planned);
+        }
+        Q n = num(t->count[pos]);
+        remaining = sub(remaining, mul(size, n));
+        cost = add(cost, mul(weight, n));
+    }
+    return sub(R, cost);
+}
+static void verify_lower(const char *path, const char *duals, Q target) {
+    FILE *f = input(path);
+    char a[2048], b[2048], other[2048];
+    int rc;
+    NEED(fscanf(f, "%2047s %2047s", a, b) == 2, "LP header");
+    Q x = parse(a), y = parse(b);
+    FILE *rows = input(duals);
+    bool exists = false;
+    while (fscanf(rows, "%2047s %2047s %2047s %2047s %2047s", a, b, other, other, other) == 5) {
+        if (!cmp(parse(a), x) && !cmp(parse(b), y)) {
+            exists = true;
+            break;
+        }
+    }
+    fclose(rows);
+    NEED(exists, "LP scenario outside certificate");
+    int k = 2;
+    while (k < E && cmp(x, edge[k]) < 0)
+        k++;
+    Q constant = num(0), coeffs[] = {num(0), num(0), num(0), num(0)};
+    LowerTerm t;
+    while ((rc = fscanf(f, "%2047s %31s", a, t.rule)) == 2) {
+        size_t mark = used;
+        Q mass = parse(a);
+        NEED(mpq_sgn(mass) > 0, "LP multiplier");
+        if (!strcmp(t.rule, "pattern")) {
+            NEED(fscanf(f, "%d %d", &t.family, &t.entries) == 2 && t.entries >= 0 &&
+                     t.entries <= 64,
+                 "LP pattern header");
+            for (int i = 0; i < t.entries; i++)
+                NEED(fscanf(f, "%d %d", &t.id[i], &t.count[i]) == 2 && t.count[i] > 0,
+                     "LP multiplicity");
+        }
+        Q origin = slack(&t, x, y, k, -1);
+        mpq_add(constant, constant, mul(mass, origin));
+        for (int i = 0; i < 4; i++)
+            mpq_add(coeffs[i], coeffs[i], mul(mass, sub(slack(&t, x, y, k, i), origin)));
+        used = mark;
+    }
+    NEED(rc == EOF && !cmp(sub(zero, constant), target), "fixed-table LP objective mismatch");
+    for (int j = 0; j < 4; j++)
+        NEED(cmp(coeffs[j], j ? zero : one) <= 0, "LP conic combination");
+    fclose(f);
+    gmp_printf("fixed-table LP lower bound %Qd\n", target);
+}
+
+int main(int argc, char **argv) {
+    NEED(argc == 6 || (argc == 7 && !strcmp(argv[6], "--alter-weight")),
+         "bounds shares duals rational_target bands_or_dash [--alter-weight]");
+    zero = num(0);
+    one = num(1);
+    half = parse("1/2");
+    third = parse("1/3");
+    reserve[1] = parse("17/60");
+    reserve[2] = one;
+    readmodel(argv);
+    Q target = parse(argv[4]), worst = num(0), last = num(0);
+    const char *tracepath = getenv("VERIFY_TRACE");
+    FILE *trace = tracepath ? fopen(tracepath, "w") : NULL;
+    NEED(!tracepath || trace, "trace file");
+    FILE *f = input(argv[3]);
+    int lines = 0, next = 1, rc;
+    char a[2048], b[2048], c[2048], d[2048], e[2048];
+    while ((rc = fscanf(f, "%2047s %2047s %2047s %2047s %2047s", a, b, c, d, e)) == 5) {
+        size_t mark = used;
+        Q x = parse(a), y = parse(b);
+        NEED(!cmp(x, last) && cmp(x, y) < 0 && next < countcuts && cmp(y, cuts[next]) <= 0,
+             "scenario coverage");
+        if (!cmp(y, cuts[next]))
+            next++;
+        Q bound = scenario(x, y, parse(c), parse(d), parse(e), argc == 7);
+        if (trace)
+            gmp_fprintf(trace, "%Qd %Qd %Qd\n", x, y, bound);
+        if (cmp(bound, worst) > 0)
+            mpq_set(worst, bound);
+        NEED(cmp(bound, target) <= 0, "knapsack exceeds target");
+        mpq_set(last, y);
+        used = mark;
+        lines++;
+    }
+    NEED(rc == EOF && next == countcuts && !cmp(last, half), "incomplete scenarios");
+    fclose(f);
+    if (trace)
+        fclose(trace);
+    gmp_printf("%d scenarios; exact maximum %Qd\n", lines, worst);
+    print_additive_bound();
+    if (getenv("VERIFY_LOWER"))
+        verify_lower(getenv("VERIFY_LOWER"), argv[3], target);
+    return 0;
+}

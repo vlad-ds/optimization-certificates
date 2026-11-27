@@ -1,0 +1,6 @@
+Python 3.13.13, NumPy 2.5.5, SciPy 1.18.1
+Command: search/reproduce.sh
+f3be3762fa6ff8c865fe2476d689ae6631e807f289962d9ef8b9cdfea948c1e2  certificate/proportions  byte-identical
+82727d15ca3d9577035ea9b324903bbe7faf61836f067f7ef090e140c7c95be4  certificate/duals  byte-identical
+18ed689dbaf7a17deb39e7ccd44d65461e27cc20a08875b480c18ed4a1795993  results/new.scenarios  byte-identical
+116ad44e8ceb747fa2ef047c6990a0fa4c847b016a6c11609f7232ac402647b7  results/fixed-table-lp  byte-identical
