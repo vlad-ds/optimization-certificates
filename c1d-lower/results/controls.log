@@ -1,0 +1,33 @@
+REJECT verify_arb target ValueError: edge 0 failed
+REJECT verify_mpmath target ValueError: failed edge 0
+REJECT verify_arb open polygon ValueError: closure
+REJECT verify_mpmath open polygon ValueError: certificate rejected
+REJECT verify_arb lambda ValueError: edge 0 failed
+REJECT verify_mpmath lambda ValueError: failed edge 0
+REJECT verify_arb reverse normal ValueError: edge 0 failed
+REJECT verify_mpmath reverse normal ValueError: failed edge 0
+REJECT loops_arb target ValueError: nonnegative dual objective
+REJECT loops_mpmath target ArithmeticError: invalid odd-loop proof
+REJECT loops_arb open polygon ValueError: open curve
+REJECT loops_mpmath open polygon ArithmeticError: invalid odd-loop proof
+REJECT loops_arb even winding ValueError: even reference winding
+REJECT loops_mpmath even winding ArithmeticError: invalid odd-loop proof
+REJECT loops_arb negative dual ValueError: dual
+REJECT loops_mpmath negative dual ArithmeticError: invalid odd-loop proof
+REJECT transfer_arb target ValueError: transfer bound
+REJECT transfer_mpmath target ValueError: failed transfer hypothesis
+REJECT transfer_arb excess above local margin ValueError: transfer bound
+REJECT transfer_mpmath excess above local margin ValueError: failed transfer hypothesis
+REJECT transfer_arb wrong upstream hash ValueError: upstream part hash
+REJECT transfer_mpmath wrong upstream hash ValueError: failed transfer hypothesis
+REJECT transfer_arb missing current angle ValueError: subdivision
+REJECT transfer_mpmath missing current angle ValueError: failed transfer hypothesis
+REJECT transfer_arb invalid cell count ValueError: K and positive local test
+REJECT transfer_mpmath invalid cell count ValueError: failed transfer hypothesis
+REJECT transfer_arb missing primary test ValueError: primary coverage
+REJECT transfer_mpmath missing primary test ValueError: failed transfer hypothesis
+REJECT bridge_arb undersized cap ValueError: (Fraction(20565833769, 68719476736), Fraction(82263335077, 274877906944), [0.9100695255 +/- 8.07e-11] + [0.2410920000 +/- 5.95e-11]j)
+REJECT bridge_mpmath undersized cap ValueError: unproved bridge cell
+REJECT bridge_arb negative width ValueError: (Fraction(0, 1), Fraction(1, 274877906944), [1.0166407385 +/- 5.74e-11] + [0.9358042251 +/- 6.18e-11]j)
+REJECT bridge_mpmath negative width ValueError: unproved bridge cell
+Passed 32 of 32 expected rejections

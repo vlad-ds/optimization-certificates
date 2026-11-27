@@ -1,0 +1,2 @@
+PASS mpmath.iv dyadic propagation 32/25 673 loops 37016 excluded arcs, largest bound -0.008096844106735893
+seconds 29.829

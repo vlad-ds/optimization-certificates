@@ -1,0 +1,27 @@
+{
+  "run_id": "c1d-transfer-e8f93e4f0a63",
+  "M": "1000000000081/750000000000",
+  "decimal_42_significant_digits": "1.33333333344133333333333333333333333333333",
+  "margin_over_1.152": "136000000081/750000000000",
+  "margin_over_4/3": "27/250000000000",
+  "assumption": "Acceptance of Tomar v13 one-sided nested certificate for tau=1/4, epsilon=1e-6; common header authenticated against independently pinned upstream part SHA-256.",
+  "standalone_M": "32/25",
+  "single_contour_ceiling_bracket": [
+    "12039/10000",
+    "30099/25000"
+  ],
+  "verification": {
+    "results/transfer.json.gz": "e8f93e4f0a639f1a6f271c434c92337529b91befbcf8b3d1cee9e89390a1f210",
+    "verify/transfer_arb.py": "8819e3903dc1b3e63b67033e9402404499d7cb09bf2cf052573616eb62fe1e12",
+    "verify/transfer_mpmath.py": "b1b27b75f8416a6d12b5cd9f390dcd72795982b739c5034b580a1623dd1b9fc1",
+    "results/oddloops_1.28.json.gz": "d0f0784c44dfaaea671abb9e6404e6f44de12df04d45d4e5d74efcd60061b489",
+    "results/contour.json": "618d47e8f999182d2ad6faa090d138eea5962751ee4372f4caa8c049dfba3844",
+    "results/bridge.json": "cf532502a7862b208f32895b0d9bcb226dcb51aca7e028732488284399f1374e",
+    "src/cert_t25_sub_000.json.gz": "fcab49afcbbfce900a814dd97828755bf3546645740d0d251f37f5171f79e30b",
+    "src/upper.json.gz": "d6cad1be8a0d898be77a51ea0e27267770ab8f34f7db8f88702349dbaf4dd7a4"
+  },
+  "negative_controls": {
+    "expected_rejections": 32,
+    "actual_rejections": 32
+  }
+}

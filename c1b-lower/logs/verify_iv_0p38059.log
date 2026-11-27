@@ -1,0 +1,5 @@
+[iv] boxes: 92 (4 infeasibility certs), failed: 0, min certified box bound: 0.3805911274374068
+[iv] coverage: True -- 92 boxes tile D exactly (volume 0.4052847358425907)
+[iv] subdivision per cell: 24
+[iv] time 410.8s
+[iv] CERTIFIED: C_1b >= 0.38059

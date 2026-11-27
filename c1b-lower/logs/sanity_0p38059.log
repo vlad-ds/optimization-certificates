@@ -1,0 +1,108 @@
+
+=== constant 1/2: Omega=0.5000000000 (canonical 0.5000000000, ops=['reflect+complement'])  E=0.00000 A2=-0.00000 B2=0.00000  boxes hit=2
+  box (0.0, 0.05, 0.0, 0.2, -0.1, 0.0): certified bound 0.4090337  (Omega - bound = 9.097e-02)
+     s1 = Omega*U - int psi M (>=0): +7.194e-02
+     id1 = int psi M - (int f Psi1 - int psi R) (==0): -3.331e-16
+     id2 = int kappa R - quadratic form (==0): +8.493e-15
+     s2 = int (kappa+delta) R - int psi R (>=0): +2.482e-05
+     s3 = linearisation + box-multiplier slack (>=0): +1.869e-02
+     chain: Omega*U - (lin - delta) (>=0): +9.066e-02
+     final: (lin-delta)/U - certified bound (>=0, bathtub slack): +3.099e-04
+  OK: Omega_f >= certified box bound
+  box (0.0, 0.05, 0.0, 0.2, 0.0, 0.1): certified bound 0.4054729  (Omega - bound = 9.453e-02)
+     s1 = Omega*U - int psi M (>=0): +7.715e-02
+     id1 = int psi M - (int f Psi1 - int psi R) (==0): -4.441e-16
+     id2 = int kappa R - quadratic form (==0): +5.052e-15
+     s2 = int (kappa+delta) R - int psi R (>=0): +1.509e-05
+     s3 = linearisation + box-multiplier slack (>=0): +1.731e-02
+     chain: Omega*U - (lin - delta) (>=0): +9.448e-02
+     final: (lin-delta)/U - certified bound (>=0, bathtub slack): +5.036e-05
+  OK: Omega_f >= certified box bound
+
+=== indicator [-1/2,1/2]: Omega=0.5000000000 (canonical 0.5000000000, ops=[])  E=0.00000 A2=0.63662 B2=0.00000  boxes hit=2
+  box (0.0, 0.05, 0.5, 0.63662, -0.1, 0.0): certified bound 0.4001484  (Omega - bound = 9.985e-02)
+     s1 = Omega*U - int psi M (>=0): +4.699e-02
+     id1 = int psi M - (int f Psi1 - int psi R) (==0): -8.882e-16
+     id2 = int kappa R - quadratic form (==0): -3.941e-15
+     s2 = int (kappa+delta) R - int psi R (>=0): +1.064e-05
+     s3 = linearisation + box-multiplier slack (>=0): +5.282e-02
+     chain: Omega*U - (lin - delta) (>=0): +9.982e-02
+     final: (lin-delta)/U - certified bound (>=0, bathtub slack): +3.421e-05
+  OK: Omega_f >= certified box bound
+  box (0.0, 0.05, 0.5, 0.63662, 0.0, 0.1): certified bound 0.4002048  (Omega - bound = 9.980e-02)
+     s1 = Omega*U - int psi M (>=0): +4.672e-02
+     id1 = int psi M - (int f Psi1 - int psi R) (==0): +0.000e+00
+     id2 = int kappa R - quadratic form (==0): -9.770e-15
+     s2 = int (kappa+delta) R - int psi R (>=0): +1.111e-05
+     s3 = linearisation + box-multiplier slack (>=0): +5.303e-02
+     chain: Omega*U - (lin - delta) (>=0): +9.976e-02
+     final: (lin-delta)/U - certified bound (>=0, bathtub slack): +3.466e-05
+  OK: Omega_f >= certified box bound
+
+=== indicator [0,1]: Omega=1.0000000000 (canonical 1.0000000000, ops=['reflect+complement'])  E=0.50000 A2=-0.00000 B2=0.63662  boxes hit=1
+  box (0.15, 0.5, 0.0, 0.2, 0.1, 0.63662): certified bound 0.4326735  (Omega - bound = 5.673e-01)
+     s1 = Omega*U - int psi M (>=0): +4.837e-01
+     id1 = int psi M - (int f Psi1 - int psi R) (==0): +7.772e-16
+     id2 = int kappa R - quadratic form (==0): -6.106e-16
+     s2 = int (kappa+delta) R - int psi R (>=0): +7.017e-06
+     s3 = linearisation + box-multiplier slack (>=0): +8.361e-02
+     chain: Omega*U - (lin - delta) (>=0): +5.673e-01
+     final: (lin-delta)/U - certified bound (>=0, bathtub slack): +2.323e-05
+  OK: Omega_f >= certified box bound
+
+=== 1/2+0.45 cos(pi t): Omega=0.4288300343 (canonical 0.4288300343, ops=[])  E=0.00000 A2=0.45000 B2=0.00000  boxes hit=2
+  box (0.0, 0.05, 0.42, 0.5, -0.1, 0.0): certified bound 0.3829451  (Omega - bound = 4.588e-02)
+     s1 = Omega*U - int psi M (>=0): +3.515e-02
+     id1 = int psi M - (int f Psi1 - int psi R) (==0): +1.110e-16
+     id2 = int kappa R - quadratic form (==0): +6.106e-16
+     s2 = int (kappa+delta) R - int psi R (>=0): +6.199e-04
+     s3 = linearisation + box-multiplier slack (>=0): +7.857e-03
+     chain: Omega*U - (lin - delta) (>=0): +4.363e-02
+     final: (lin-delta)/U - certified bound (>=0, bathtub slack): +2.255e-03
+  OK: Omega_f >= certified box bound
+  box (0.0, 0.05, 0.42, 0.5, 0.0, 0.1): certified bound 0.3829453  (Omega - bound = 4.588e-02)
+     s1 = Omega*U - int psi M (>=0): +3.515e-02
+     id1 = int psi M - (int f Psi1 - int psi R) (==0): +6.661e-16
+     id2 = int kappa R - quadratic form (==0): +6.106e-16
+     s2 = int (kappa+delta) R - int psi R (>=0): +6.198e-04
+     s3 = linearisation + box-multiplier slack (>=0): +7.856e-03
+     chain: Omega*U - (lin - delta) (>=0): +4.363e-02
+     final: (lin-delta)/U - certified bound (>=0, bathtub slack): +2.255e-03
+  OK: Omega_f >= certified box bound
+
+=== random step (n=1200): Omega=0.5060749480 (canonical 0.5060749480, ops=['reflect+complement'])  E=0.01647 A2=0.00375 B2=0.02225  boxes hit=1
+  box (0.0, 0.05, 0.0, 0.2, 0.0, 0.1): certified bound 0.4054729  (Omega - bound = 1.006e-01)
+     s1 = Omega*U - int psi M (>=0): +8.255e-02
+     id1 = int psi M - (int f Psi1 - int psi R) (==0): -3.886e-16
+     id2 = int kappa R - quadratic form (==0): +4.996e-15
+     s2 = int (kappa+delta) R - int psi R (>=0): +1.479e-05
+     s3 = linearisation + box-multiplier slack (>=0): +1.799e-02
+     chain: Omega*U - (lin - delta) (>=0): +1.006e-01
+     final: (lin-delta)/U - certified bound (>=0, bathtub slack): +4.749e-05
+  OK: Omega_f >= certified box bound
+
+=== SLP-optimised step (n=240): Omega=0.3811984032 (canonical 0.3811984032, ops=[])  E=0.00024 A2=0.37539 B2=0.00066  boxes hit=1
+  box (0.0, 0.025, 0.35, 0.385, 0.0, 0.05): certified bound 0.3806399  (Omega - bound = 5.585e-04)
+     s1 = Omega*U - int psi M (>=0): +2.621e-04
+     id1 = int psi M - (int f Psi1 - int psi R) (==0): -5.551e-16
+     id2 = int kappa R - quadratic form (==0): +3.886e-16
+     s2 = int (kappa+delta) R - int psi R (>=0): +1.707e-05
+     s3 = linearisation + box-multiplier slack (>=0): +2.257e-04
+     chain: Omega*U - (lin - delta) (>=0): +5.049e-04
+     final: (lin-delta)/U - certified bound (>=0, bathtub slack): +5.361e-05
+  OK: Omega_f >= certified box bound
+
+=== Atris 2026 record (114688 steps, 0.3808586): Omega=0.3808585503 (canonical 0.3808585503, ops=[])  E=0.00005 A2=0.38158 B2=0.00013  boxes hit=1
+  box (0.0, 0.025, 0.35, 0.385, 0.0, 0.05): certified bound 0.3806399  (Omega - bound = 2.186e-04)
+     s1 = Omega*U - int psi M (>=0): +1.082e-04
+     id1 = int psi M - (int f Psi1 - int psi R) (==0): -5.551e-16
+     id2 = int kappa R - quadratic form (==0): -1.250e-13
+     s2 = int (kappa+delta) R - int psi R (>=0): +1.116e-05
+     s3 = linearisation + box-multiplier slack (>=0): +7.833e-05
+     chain: Omega*U - (lin - delta) (>=0): +1.977e-04
+     final: (lin-delta)/U - certified bound (>=0, bathtub slack): +2.094e-05
+  OK: Omega_f >= certified box bound
+
+global certified bound (target) = 0.38059  < 0.380856 ? True
+
+ALL SANITY CHECKS PASSED

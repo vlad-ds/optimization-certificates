@@ -1,0 +1,16 @@
+tightest box: E=['0.0', '0.00625'] A2=['0.385', '0.39375'] B2=['0.0', '0.0125']  arb bound 0.38059129
+[PASS] genuine certificate at target (control: must ACCEPT): arb=True iv=True (expected accept)
+[PASS] inflated target = certified bound + 1e-6: arb=False iv=False (expected reject)
+[PASS] inflated target 0.381 (above the 0.3808586 construction): arb=False iv=False (expected reject)
+[PASS] psi bump +0.05 at x=0 (breaks kappa >= even psi): arb=False iv=False (expected reject)
+[PASS] k0 lowered by 1e-3: kappa no longer dominates, verifier must detect it and charge delta~1e-3 (bound unchanged; control: ACCEPT): arb=True iv=True (expected accept)
+[PASS] bathtub level lam shifted +2e-3: arb=False iv=False (expected reject)
+[PASS] negative secant multiplier bm: arb=error:AssertionError iv=error:ValueError (expected reject)
+[PASS] kp scaled by 1.5 (inconsistent kappa/secant data): arb=False iv=False (expected reject)
+[PASS] box enlarged in E by 0.1 (same multipliers): arb=False iv=False (expected reject)
+[PASS] k0-1e-3 detection: delta 1.138e-07 -> 1.000e-03; bound 0.380591292 -> 0.380591292
+[PASS] coverage with one box removed must fail: False (volume mismatch: sum=0.39991853810891487 domain=0.4052847358425907)
+[PASS] coverage with domain bound a=0.6366<2/pi must fail: False (rejected: domain bound a < 2/pi)
+[PASS] corrupted infeasibility certificate (lam+1) rejected: arb=False iv=False
+[PASS] feasible (optimum-containing) box claimed infeasible rejected: arb=False iv=False
+ALL NEGATIVE CONTROLS BEHAVED CORRECTLY

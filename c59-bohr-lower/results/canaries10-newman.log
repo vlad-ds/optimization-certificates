@@ -1,0 +1,12 @@
+radius verify_stdlib.py REJECT ValueError: LDL pivot 76 not certified positive
+radius verify_flint.py REJECT ValueError: above witness budget
+negative P diagonal verify_stdlib.py REJECT ValueError: LDL pivot 0 not certified positive
+negative P diagonal verify_flint.py REJECT ValueError: characteristic polynomial sign
+shift symmetric Z0 verify_stdlib.py REJECT ValueError: nonpositive main diagonal
+shift symmetric Z0 verify_flint.py REJECT ValueError: nonpositive main diagonal
+deflated B verify_stdlib.py REJECT ValueError: nonpositive main diagonal
+deflated B verify_flint.py REJECT ValueError: above witness budget
+inflated B verify_stdlib.py REJECT ValueError: tail budget exceeded
+inflated B verify_flint.py REJECT ValueError: tail budget exceeded
+corrupt swap verify_stdlib.py REJECT ValueError: swap mismatch
+corrupt swap verify_flint.py REJECT ValueError: P/Q swap
