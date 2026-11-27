@@ -1,0 +1,15 @@
+0 minimum 0.03592038359343064 (1, -4, 1)
+0 minimum 0.01300481970034506 (1, -4, 2)
+rounds 100 distinct 3879
+rounds 200 distinct 7467
+rounds 300 distinct 10965
+rounds 400 distinct 14762
+rounds 500 distinct 17992
+rounds 600 distinct 21174
+rounds 700 distinct 24601
+rounds 800 distinct 27837
+rounds 900 distinct 30676
+rounds 1000 distinct 33948
+rounds 1100 distinct 36283
+rounds 1200 distinct 39173
+degrees {1: 5, 2: 9, 3: 38, 4: 87, 5: 199, 6: 303, 7: 552, 8: 733, 9: 880, 10: 1155, 11: 1180, 12: 2087, 13: 1709, 14: 2300, 15: 1754, 16: 2169, 17: 2541, 18: 1924, 19: 2313, 20: 2044, 21: 2561, 22: 1623, 23: 1459, 24: 1915, 25: 1212, 26: 1389, 27: 946, 28: 1091, 29: 723, 30: 507, 31: 513, 32: 442, 33: 377, 34: 222, 35: 144, 36: 67} total 39173
