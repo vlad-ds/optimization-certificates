@@ -1,0 +1,33 @@
+PROOF.md: OK
+verify_arb.py: OK
+verify_mpfr.c: OK
+controls.py: OK
+replay.sh: OK
+record.cert: OK
+zagier.cert: OK
+doche.cert: OK
+flammang.cert: OK
+discovery/search.py: OK
+discovery/tomar.json: OK
+Arb PASS zagier.cert target [0.240605900000 +/- 3e-17] panels 826
+MPFR PASS zagier.cert target 2406059/10000000 panels 826
+Arb PASS doche.cert target [0.248247397000 +/- 3e-17] panels 832
+MPFR PASS doche.cert target 248247397/1000000000 panels 834
+Arb PASS flammang.cert target [0.248745799000 +/- 3e-17] panels 1922
+MPFR PASS flammang.cert target 248745799/1000000000 panels 1931
+Arb PASS record.cert target [0.249830400000 +/- 3e-17] panels 49155
+MPFR PASS record.cert target 19518/78125 panels 49155
+Rejected by both inflated-record
+Rejected by both degree-budget-equality
+Rejected by both negative-weight
+Rejected by both zero-polynomial
+Rejected by both duplicate-factor
+Rejected by both nonprimitive-factor
+Rejected by both cut-off-left-end
+Rejected by both cut-off-right-end
+Rejected by both negative-mass
+Rejected by both trailing-moment
+Rejected by both missing-sixth-root-factor
+Rejected by both dip-between-grid-nodes
+Rejected by both negative-denominator
+Passed 13/13 negative controls in each verifier
