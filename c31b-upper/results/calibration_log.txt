@@ -1,0 +1,48 @@
+=== 1. Lueker (2009) Table II Calibration (k=2, h=2..6) ===
+  k=2 h=2 z=0.2118 | nopad=7 (exp 7) | lam=0.131204211497 (exp 0.131204211) | bound=0.845855 (exp 0.845855) | PASS
+  k=2 h=3 z=0.2422 | nopad=98 (exp 98) | lam=0.177752610443 (exp 0.177752610) | bound=0.839250 (exp 0.839250) | PASS
+  k=2 h=4 z=0.2642 | nopad=1020 (exp 1020) | lam=0.217017510099 (exp 0.217017510) | bound=0.835072 (exp 0.835072) | PASS
+  k=2 h=5 z=0.2828 | nopad=10160 (exp 10160) | lam=0.254100606060 (exp 0.254100606) | bound=0.831909 (exp 0.831910) | PASS
+  k=2 h=6 z=0.2980 | nopad=89960 (exp 89960) | lam=0.287155608669 (exp 0.287155609) | bound=0.829529 (exp 0.829530) | PASS
+
+=== 2. Exact S_4 Quotient vs Unquotiented Equivalence (k=4) ===
+  M_2 (k=4, z=0.1400): quot=10 (lam=0.198925708683) vs unquot=148 (lam=0.198925708683) | ratio=14.80x | diff=0.00e+00 | PASS
+  M_3 (k=4, z=0.1480): quot=309 (lam=0.224781620037) vs unquot=6208 (lam=0.224781620037) | ratio=20.09x | diff=8.33e-17 | PASS
+  M_4 (k=4, z=0.1530): quot=9427 (lam=0.241504346272) vs unquot=213880 (lam=0.241504346272) | ratio=22.69x | diff=5.55e-17 | PASS
+
+=== 3. [J2026a] Calibration (k=4, h=5) ===
+  M_5 (k=4, z=0.1496): nopad=290442 (exp 290442) | lam=0.222621806946 | bound=0.683622 (exp <= 0.683622) | PASS
+
+=== 4. [J2026a] M_6 (k=4, h=6) Exact State-Count Discovery ===
+  M_6 BFS depth=1: total=65 nopad=0 next=64 (0.0s)
+  M_6 BFS depth=2: total=9498 nopad=4051 next=9433 (0.0s)
+  M_6 BFS depth=3: total=191662 nopad=123444 next=182164 (0.4s)
+  M_6 BFS depth=4: total=1316461 nopad=1073309 next=1124799 (7.2s)
+  M_6 BFS depth=5: total=3759923 nopad=3381983 next=2443462 (59.9s)
+  M_6 BFS depth=6: total=6213156 nopad=5835216 next=2453233 (218.1s)
+  M_6 BFS depth=7: total=7668778 nopad=7290838 next=1455622 (390.0s)
+  M_6 BFS depth=8: total=8410448 nopad=8032508 next=741670 (486.2s)
+  M_6 BFS depth=9: total=8697193 nopad=8319253 next=286745 (541.4s)
+  M_6 BFS depth=10: total=8803494 nopad=8425554 next=106301 (558.5s)
+  M_6 BFS depth=11: total=8846185 nopad=8468245 next=42691 (564.5s)
+  M_6 BFS depth=12: total=8864185 nopad=8486245 next=18000 (566.8s)
+  M_6 BFS depth=13: total=8871670 nopad=8493730 next=7485 (567.7s)
+  M_6 BFS depth=14: total=8875041 nopad=8497101 next=3371 (568.1s)
+  M_6 BFS depth=15: total=8876954 nopad=8499014 next=1913 (568.3s)
+  M_6 BFS depth=16: total=8877943 nopad=8500003 next=989 (568.4s)
+  M_6 BFS depth=17: total=8878459 nopad=8500519 next=516 (568.5s)
+  M_6 BFS depth=18: total=8878696 nopad=8500756 next=237 (568.5s)
+  M_6 BFS depth=19: total=8878874 nopad=8500934 next=178 (568.5s)
+  M_6 BFS depth=20: total=8879118 nopad=8501178 next=244 (568.5s)
+  M_6 BFS depth=21: total=8879346 nopad=8501406 next=228 (568.6s)
+  M_6 BFS depth=22: total=8879531 nopad=8501591 next=185 (568.6s)
+  M_6 BFS depth=23: total=8879704 nopad=8501764 next=173 (568.6s)
+  M_6 BFS depth=24: total=8879889 nopad=8501949 next=185 (568.6s)
+  M_6 BFS depth=25: total=8879996 nopad=8502056 next=107 (568.6s)
+  M_6 BFS depth=26: total=8880077 nopad=8502137 next=81 (568.6s)
+  M_6 BFS depth=27: total=8880111 nopad=8502171 next=34 (568.6s)
+  M_6 BFS depth=28: total=8880115 nopad=8502175 next=4 (568.6s)
+  M_6 BFS depth=29: total=8880116 nopad=8502176 next=1 (568.6s)
+  M_6 BFS depth=30: total=8880117 nopad=8502177 next=1 (568.6s)
+  M_6 BFS depth=31: total=8880117 nopad=8502177 next=0 (568.6s)
+M_6 (k=4) EXACT STATE COUNT: total=8880117 nopad=8502177 (expected [J2026a]: 8,502,177) in 568.59s

@@ -1,0 +1,6 @@
+[Verifier 2 - Exact __int128] Covering audit PASSED: 100000 random pairs (1888947 matches), 0 rejections.
+[Verifier 2 - Exact __int128] Rebuilding S**_(7,6) independently...
+[Verifier 2] Dumped 5000 sampled states to results/s2_7_6_sample5000.txt for Python cross-check.
+[Verifier 2 - Exact __int128] CERTIFIED!
+  N=282744268 (nopad=261585638) edges=1751235917 V in [7895899, 1073741824] violations=0
+  Exact __int128 lambda bracket: [258756197/1000000000, 258756234/1000000000] (verified at 258756234/1000000000)

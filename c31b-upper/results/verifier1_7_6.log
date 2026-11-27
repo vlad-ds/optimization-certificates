@@ -1,0 +1,7 @@
+[Verifier 1 - C11 FE_UPWARD] Rebuilding S**_(7,6) from scratch...
+[Verifier 1] Rebuilt & sorted N=282744268 states (nopad=261585638). Loading witness results/s2_7_6_witness.u32...
+[Verifier 1 - C11 FE_UPWARD] PASS MATRIX CHECK:
+  N=282744268 (nopad=261585638) edges=1751235917 V in [7895899, 1073741824]
+  violations=0 | max_ratio_up=0.999999999328 <= 1.0 | min_ratio_dn_nopad=0.999999871481
+  outward C_31b <= 0.678861544256 (claimed <= 0.678862000000)
+[Verifier 1 - C11 FE_UPWARD] CERTIFIED!

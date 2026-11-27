@@ -1,0 +1,18 @@
+{
+  "automaton": "S_star_star_canonical_1step_mask_closed",
+  "k": 4,
+  "hx": 5,
+  "hy": 5,
+  "total_states": 2079163,
+  "nopad_states": 1869459,
+  "total_edges": 12498419,
+  "P_Z": 3,
+  "Q_Z": 20,
+  "P_L_cert": 224537179,
+  "Q_L": 1000000000,
+  "P_L_lower": 224537168,
+  "V_min": 20503243,
+  "V_max": 1073741824,
+  "bound_approx": 0.683967120162,
+  "witness_file": "s2_5_5_witness.u32"
+}

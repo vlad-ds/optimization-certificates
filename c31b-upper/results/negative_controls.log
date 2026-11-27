@@ -1,0 +1,19 @@
+=== Running Negative Controls (All MUST Be Rejected) ===
+  PASS [REJECTED] NC1a: Verifier2-Arb tighter invalid bound 0.678861 on S**_(7,6): AssertionError: REJECT: certified upper bound 0.678861544256126 is NOT < 0.678861
+  PASS [REJECTED] NC2a: Verifier1-FE tighter invalid bound 0.683967 on S**_(5,5): REJECT: outward bound 0.683967120162 exceeds claimed bound 0.683967000000!
+  PASS [REJECTED] NC2b: Verifier2-Arb tighter invalid bound 0.683967 on S**_(5,5): AssertionError: REJECT: certified upper bound 0.683967120162015 is NOT < 0.683967
+  PASS [REJECTED] NC3a: Verifier1-FE lambda below spectral radius: REJECT: 2079163 states violated FE_UPWARD inequality (max_ratio_up=1.000000049120 > 1.0)!
+  PASS [REJECTED] NC3b: Verifier2-Exact lambda below spectral radius: REJECT: 2079163 states violated exact __int128 inequality (needed P_L >= 224537179, got 224537167)!
+  PASS [REJECTED] NC4a: Verifier1-FE corrupted witness entry V[1000]=1: REJECT: 1 states violated FE_UPWARD inequality (max_ratio_up=205711317.769932121038 > 1.0)!
+  PASS [REJECTED] NC4b: Verifier2-Exact corrupted witness entry V[1000]=1: REJECT: 2 states violated exact __int128 inequality (needed P_L >= 224537179, got 224537179)!
+  PASS [REJECTED] NC5a: Verifier1-FE zero witness entry V[0]=0: REJECT: V[0] == 0 (witness must be strictly positive!)
+  PASS [REJECTED] NC5b: Verifier2-Exact zero witness entry V[0]=0: REJECT: V[0] = 0 out of valid positive range [1, 2^31]
+  PASS [REJECTED] NC6a: Verifier1-FE corrupted transition edge: REJECT: 1 states violated FE_UPWARD inequality (max_ratio_up=1.100206105673 > 1.0)!
+  PASS [REJECTED] NC6b: Verifier2-Exact corrupted transition edge: REJECT: 1 states violated exact __int128 inequality (needed P_L >= 256297179, got 224537179)!
+  PASS [REJECTED] NC7a: Verifier1-FE invalid z = 1/4: REJECT: invalid z = 1/4 (must satisfy 0 < 4z < 1)
+  PASS [REJECTED] NC7b: Verifier2-Exact invalid z = 1/4: REJECT: invalid z = 1/4
+  PASS [REJECTED] NC8a: Verifier1-FE invalid lam = 1: REJECT: invalid lam = 1/1 (must satisfy 0 < lam < 1)
+  PASS [REJECTED] NC8b: Verifier2-Exact invalid lam = 1: REJECT: invalid lam = 1/1
+  PASS [REJECTED] NC9a: Verifier1-FE truncated witness file: REJECT: witness file size 4096 != expected 8316652
+  PASS [REJECTED] NC9b: Verifier2-Exact truncated witness file: REJECT: witness size mismatch (4096 vs 8316652)
+=== ALL 17 NEGATIVE CONTROL CHECKS REJECTED AS EXPECTED (100% PASS) ===
