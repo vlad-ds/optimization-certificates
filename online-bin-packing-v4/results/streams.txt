@@ -1,0 +1,21 @@
+harmonic phases (OPT=384) 1536 items 602 bins weight floor 602 additive allowance ceiling 27
+v4 binding phases (OPT=64) 1536 items 107 bins weight floor 100 additive allowance ceiling 50
+v3 binding phases (OPT=64) 384 items 99 bins weight floor 100 additive allowance ceiling 69
+v2 binding phases (OPT=64) 320 items 100 bins weight floor 100 additive allowance ceiling 43
+HvS table 6 row 1 (OPT=48) 3264 items 76 bins weight floor 75 additive allowance ceiling 35
+HvS table 6 row 2 (OPT=48) 3168 items 74 bins weight floor 74 additive allowance ceiling 33
+HvS table 6 row 3 (OPT=48) 3216 items 75 bins weight floor 75 additive allowance ceiling 38
+v1 binding phases (OPT=80) 1120 items 131 bins weight floor 125 additive allowance ceiling 31
+Heydrich-van Stee sizes ascending 1440 items 669 bins weight floor 668 additive allowance ceiling 14
+Heydrich-van Stee sizes descending 1440 items 669 bins weight floor 668 additive allowance ceiling 14
+threshold stress 2800 items 783 bins weight floor 788 additive allowance ceiling 92
+special class near one third 1400 items 1017 bins weight floor 1019 additive allowance ceiling 14
+uniform 2000 items 1250 bins weight floor 1294 additive allowance ceiling 2697
+tiny bands 2300 items 57 bins weight floor 20 additive allowance ceiling 702
+endpoints 5572 items 1860 bins weight floor 1368 additive allowance ceiling 7001
+reverse endpoints 5572 items 1876 bins weight floor 1369 additive allowance ceiling 7001
+HvS adaptive opener/complement 687 items 435 bins weight floor 436 additive allowance ceiling 17
+actual-size declaration class 7/20 253/720 first item 1009/2880 partner 143/480 used 2879/2880 endpoint rule needs 1441/1440 prefix items 5 actual-size bins 3 endpoint bins 4
+single complementary pair 2/3 1/3 bins 2 OPT 1
+two-phase complements 300000 items 200000 bins OPT 150000 C 7015 class capacity 3
+v1 tiny calibration 76 pools 6384 items 181 bins weight floor 142 additive allowance ceiling 714
