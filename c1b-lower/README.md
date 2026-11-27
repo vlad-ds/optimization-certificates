@@ -27,3 +27,11 @@ OMP_NUM_THREADS=1 python3 certify/certify_all.py cert_C1b_0p38059.json --verifie
 OMP_NUM_THREADS=1 python3 certify/certify_all.py cert_C1b_0p38059.json --verifier iv --procs 4
 python3 certify/negative_controls.py cert_C1b_0p38059.json
 ```
+
+## Companion Lean 4 Formalization (`0.3800`)
+
+`lean/Erdos36Lower/` proves the unconditional discrete lower bound `Erdos36.MinOverlapQuotient n ≥ 19/50 = 0.3800` for every `n ≥ 1` (and hence `0.379005 < 19/50 ≤ Filter.atTop.liminf Erdos36.MinOverlapQuotient`) in Lean 4.33.1 against unmodified `google-deepmind/formal-conjectures` (`commit 9097e2f90e66d2f6244209cb1c07f7120d17ec53`).
+
+- `Erdos36Lower/Main.lean`: Theorems `Erdos36Lower.minOverlap_ge_03800`, `Erdos36Lower.white_2022_proved`, and `Erdos36Lower.beats_white_2022` across 28 boxes (`N = 96`, `K = 14`), with zero `sorry` or `native_decide`.
+- `Erdos36Lower/Axioms.lean`: `#print axioms` confirms all three theorems depend strictly on `[propext, Classical.choice, Quot.sound]`.
+- `Erdos36Lower/mk.sh`: Direct per-module `lean` build helper inside a built `formal-conjectures` checkout at commit `9097e2f90e66d2f6244209cb1c07f7120d17ec53`.

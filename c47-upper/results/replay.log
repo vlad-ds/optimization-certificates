@@ -1,0 +1,97 @@
+PROOF.md: OK
+README.md: OK
+results/C47-upper.json: OK
+verify/controls.py: OK
+verify/replay.sh: OK
+verify/spot_checks.py: OK
+verify/verify_arb.py: OK
+verify/verify_mpmath.py: OK
+Python 3.13.13 | python-flint 0.9.0 | mpmath 1.4.1
+
+Arb verifier
+C3 half_mass=[3.59086883149213462394370759 +/- 5.19e-27] bound=3590869/1000000
+C3 seconds=0.001
+C1 PASS boxes=2471 max_depth=7
+C1 seconds=0.069
+C2 PASS boxes=5142 max_depth=7
+C2 seconds=0.324
+C4 progress i=4 boxes=314 depth=4
+C4 progress i=9 boxes=1249 depth=7
+C4 progress i=14 boxes=5112 depth=7
+C4 progress i=19 boxes=9357 depth=7
+C4 progress i=24 boxes=13647 depth=7
+C4 progress i=29 boxes=17406 depth=8
+C4 progress i=34 boxes=20183 depth=8
+C4 progress i=39 boxes=22234 depth=8
+C4 progress i=44 boxes=24332 depth=8
+C4 progress i=49 boxes=25515 depth=8
+C4 progress i=54 boxes=26112 depth=8
+C4 progress i=59 boxes=26190 depth=8
+C4 progress i=64 boxes=26260 depth=8
+C4 progress i=69 boxes=26299 depth=8
+C4 PASS boxes=26313 max_depth=8
+C4 seconds=5.135
+ACCEPT seconds=5.531
+
+mpmath interval verifier
+C3 PASS half_mass=[3.59086883149213462394370759474114027113039543298493309078315954572, 3.59086883149213462394370759474114027113039543298493309078316001245] bound=3590869/1000000
+C3 seconds=0.000
+C1 PASS boxes=8070 max_depth=22
+C1 seconds=0.694
+C2 PASS boxes=85889 max_depth=20
+C2 seconds=6.554
+C4 progress j=0 i=7 boxes=322 depth=8
+C4 progress j=0 i=15 boxes=712 depth=8
+C4 progress j=0 i=23 boxes=1294 depth=8
+C4 progress j=0 i=31 boxes=1762 depth=8
+C4 progress j=0 i=39 boxes=2202 depth=8
+C4 progress j=0 i=47 boxes=2624 depth=8
+C4 progress j=0 i=55 boxes=2742 depth=8
+C4 progress j=0 i=63 boxes=2750 depth=8
+C4 progress j=0 i=71 boxes=2758 depth=8
+C4 progress j=0 boxes=2758 depth=8
+C4 progress j=1 boxes=5570 depth=16
+C4 progress j=2 boxes=7847 depth=17
+C4 progress j=3 boxes=10109 depth=17
+C4 progress j=4 boxes=12218 depth=17
+C4 progress j=9 boxes=18925 depth=17
+C4 progress j=14 boxes=25698 depth=17
+C4 progress j=19 boxes=30791 depth=17
+C4 progress j=24 boxes=33186 depth=17
+C4 progress j=29 boxes=33713 depth=17
+C4 progress j=34 boxes=33757 depth=17
+C4 progress j=39 boxes=33769 depth=17
+C4 progress j=44 boxes=33769 depth=17
+C4 progress j=49 boxes=33769 depth=17
+C4 progress j=54 boxes=33769 depth=17
+C4 progress j=59 boxes=33769 depth=17
+C4 progress j=64 boxes=33769 depth=17
+C4 progress j=69 boxes=33769 depth=17
+C4 PASS boxes=33769 max_depth=17
+C4 seconds=19.335
+ACCEPT seconds=26.593
+
+Direct quadrature
+outside local minimum (1.541724, 0.132603) AK=0.00028032243230302406433620985681 absolute_difference=9.138929e-58
+outside scan minimum (869/1024, 837/1024) AK=0.0029482703171374899968629552793 absolute_difference=1.116477e-58
+inside scan minimum (1393/1024, 177/1024) AK=0.0019590384796399862977996925316 absolute_difference=4.576523e-58
+near axis (967/1024, 19/1024) AK=0.0019951920564842727572533041368 absolute_difference=7.806481e-58
+obstacle and spline knots (19/32, 13/32) AK=0.0052622986588015960558702808884 absolute_difference=1.133178e-58
+near origin (1/64, 1/128) AK=66469.125149709114672718327771 absolute_difference=9.956824e-59
+inside next to cutoff (1, 649/1000) AK=27.013523328500348345441794523 absolute_difference=9.447072e-59
+outside next to cutoff (1, 651/1000) AK=27.95123006535252676925827271 absolute_difference=4.246479e-59
+support edge (9/4, 1/8) AK=2.5066198997755243146339575623 absolute_difference=2.532217e-57
+QUADRATURE PASS points=9 tolerance=1e-38 relative_to_max(1,abs(AK))
+
+Negative controls
+verify_arb.py rejected C1 | REJECT C1 unresolved box (78, 78, Fraction(10354687, 131072), Fraction(79, 1), Fraction(10354687, 131072), Fraction(79, 1))
+verify_mpmath.py rejected C1 | REJECT C1 unresolved (78, 78, Fraction(78, 1), Fraction(20447233, 262144), Fraction(78, 1), Fraction(20447233, 262144)) after 8107 boxes
+verify_arb.py rejected C2 | REJECT C2 unresolved box (15, 15, Fraction(2097151, 131072), Fraction(16, 1), Fraction(2097151, 131072), Fraction(16, 1))
+verify_mpmath.py rejected C2 | REJECT C2 unresolved (30, 0, Fraction(1979973, 65536), Fraction(7919893, 262144), Fraction(262143, 262144), Fraction(1, 1)) after 192 boxes
+verify_arb.py rejected C3 | REJECT C3 mass [3.59086883149213462394370759 +/- 5.19e-27]; bound 359/100
+verify_mpmath.py rejected C3 | REJECT C3 mass [3.59086883149213462394370759474114027113039543298493309078315954572, 3.59086883149213462394370759474114027113039543298493309078316001245] fails 359/100
+verify_arb.py rejected C4 | REJECT C4 unresolved box (1, 0, Fraction(262143, 131072), Fraction(2, 1), Fraction(131071, 131072), Fraction(1, 1))
+verify_mpmath.py rejected C4 | REJECT C4 unresolved (1, 0, Fraction(393215, 262144), Fraction(3, 2), Fraction(121171, 262144), Fraction(30293, 65536)) after 82 boxes
+CONTROLS PASS | eight expected rejections
+
+REPLAY PASS
