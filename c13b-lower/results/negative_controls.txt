@@ -1,0 +1,46 @@
+tau_raised                 claim tau = 0.8366 (above the numerical minimum 0.83649 of this family)
+    A: exit 1 | VERIFIER A RESULT: FAIL  (tau = 8366/10000, 39.7 s)
+    B: exit 1 | VERIFIER B RESULT: FAIL  (tau = 4183/5000)
+    => REJECTED by both
+coarse_box                 merge two sibling leaf boxes into their parent box (insufficient subdivision)
+    A: exit 1 | VERIFIER A RESULT: FAIL  (tau = 16729/20000, 30.0 s)
+    B: exit 1 | VERIFIER B RESULT: FAIL  (tau = 16729/20000)
+    => REJECTED by both
+reversed_orientation       reverse the cyclic order (clockwise polygon) of one witness
+    A: exit 1 | VERIFIER A RESULT: FAIL  (tau = 16729/20000, 31.1 s)
+    B: exit 1 | VERIFIER B RESULT: FAIL  (tau = 16729/20000)
+    => REJECTED by both
+lambda_sum_gt_1            set a witness weight to 2 (weights no longer sum to <= 1)
+    A: exit 1 | VERIFIER A RESULT: FAIL  (tau = 16729/20000, 31.3 s)
+    B: exit 1 | VERIFIER B RESULT: FAIL  (tau = 16729/20000)
+    => REJECTED by both
+disc_run_overlap           lengthen one disc arc of a witness by 12000 grid steps (sectors overlap)
+    A: exit 1 | VERIFIER A RESULT: FAIL  (tau = 16729/20000, 28.9 s)
+    B: exit 1 | VERIFIER B RESULT: FAIL  (tau = 16729/20000)
+    => REJECTED by both
+rotation_domain_short      heptagon rotation range [0, 4/5] < 2pi/7 (orientations dropped)
+    A: exit 1 | VERIFIER A RESULT: FAIL  (tau = 16729/20000, 24.2 s)
+    B: exit 3 |   tree complete: 444667 leaves (444667 Taylor, 0 excluded)
+    => REJECTED by both
+translation_lemma_broken   translation cut-off T = 1/8 (lemma f(d_n(T)) > tau fails)
+    A: exit 1 | VERIFIER A RESULT: FAIL  (tau = 16729/20000, 31.3 s)
+    B: exit 1 | VERIFIER B RESULT: FAIL  (tau = 16729/20000)
+    => REJECTED by both
+wrong_body_point           swap a Reuleaux-triangle vertex for a Reuleaux-heptagon vertex in one witness
+    A: exit 1 | VERIFIER A RESULT: FAIL  (tau = 16729/20000, 19.9 s)
+    B: exit 1 | VERIFIER B RESULT: FAIL  (tau = 16729/20000)
+    => REJECTED by both
+truncated                  drop the final 1000 bytes of the certificate
+    A: exit 1 | (no output)
+    B: exit 1 | REJECT: malformed certificate tree
+    => REJECTED by both
+split_dim_changed          change the split coordinate of one internal node
+    A: exit 1 | VERIFIER A RESULT: FAIL  (tau = 16729/20000, 20.8 s)
+    B: exit 1 | VERIFIER B RESULT: FAIL  (tau = 16729/20000)
+    => REJECTED by both
+dropped_heptagon           certificate for disc+B3+B5 only, claimed at the heptagon-family threshold
+    A: exit 1 | VERIFIER A RESULT: FAIL  (tau = 16729/20000, 0.4 s)
+    B: exit 1 | VERIFIER B RESULT: FAIL  (tau = 16729/20000)
+    => REJECTED by both
+
+ALL CONTROLS REJECTED BY BOTH VERIFIERS: True

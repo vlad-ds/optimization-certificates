@@ -1,0 +1,30 @@
+{
+ "problem": "C13b lower bound: min hull area of disc + Reuleaux polygons (width 1)",
+ "bodies": [
+  3
+ ],
+ "KG": 1,
+ "MD": 65536,
+ "tau": "8257/10000",
+ "texcl": "1/4",
+ "domain": [
+  [
+   "-1/4",
+   "1/4"
+  ],
+  [
+   "0",
+   "1/4"
+  ]
+ ],
+ "param_order": "body0:(x,y); body b>0:(x,y,phi)",
+ "search_stats": {
+  "nodes": 88,
+  "leaves": 76,
+  "excluded": 6,
+  "combo_leaves": 8,
+  "tree_bytes": 2698,
+  "min_search_bound": 0.82570502954,
+  "maxdepth": 12
+ }
+}

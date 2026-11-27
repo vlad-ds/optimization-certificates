@@ -1,0 +1,1 @@
+{"bodies":"3,5","KG":64,"MD":65536,"tau":0.8347,"texcl":0.25,"nodes":9068,"leaves":5046,"excluded":0,"combo_leaves":1819,"tree_bytes":2172246,"min_search_bound":0.834700230016,"maxdepth":47,"domain":[[-0.25,0.25],[0,0.25],[-0.25,0.25],[-0.25,0.25],[0,1.2578125]]}

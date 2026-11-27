@@ -1,0 +1,8 @@
+{
+ "family": "disc D (radius 1/2, centre O) + Reuleaux triangle B3 + Reuleaux pentagon B5 + Reuleaux heptagon B7, all of width 1",
+ "parameter_order": ["x3", "y3", "x5", "y5", "phi5", "x7", "y7", "phi7"],
+ "body_frame": "B_n has vertices rho_n (cos 2 pi k/n, sin 2 pi k/n), rho_n = 1/(2 cos(pi/(2n))); placement t + R_phi B_n; B3 has phi = 0",
+ "placement": [-1.648e-05, -0.00302812, -0.01544822, 0.02027187, 0.81099573, -0.0124312, -0.00387573, 0.49496636],
+ "hull_area_inner_polygon_2^20_directions": 0.8364908833,
+ "note": "numerical (not certified) minimiser found by multistart Nelder-Mead; the certified bound 0.83645 is 4.1e-5 below it"
+}

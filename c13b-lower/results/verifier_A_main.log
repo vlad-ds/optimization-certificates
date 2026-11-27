@@ -1,0 +1,10 @@
+verifier A (Arb ball arithmetic, 128-bit): bodies [3, 5, 7], tau = 16729/20000
+  B_3: 189 arc grid points verified inside all unit discs about the vertices
+  B_5: 315 arc grid points verified inside all unit discs about the vertices
+  B_7: 441 arc grid points verified inside all unit discs about the vertices
+  exclusion lemma n=3: |t|>=T implies area >= f(d) = [0.849081722441 +/- 2.58e-13] > tau
+  exclusion lemma n=5: |t|>=T implies area >= f(d) = [0.851917873451 +/- 2.48e-13] > tau
+  exclusion lemma n=7: |t|>=T implies area >= f(d) = [0.853162555599 +/- 4.55e-13] > tau
+  tree: 889333 nodes, 444667 leaves (444667 Taylor, 0 excluded); structure complete
+  leaves checked: 444667, failures: 0, min certified leaf bound: 0.836450200032017
+VERIFIER A RESULT: PASS  (tau = 16729/20000, 29.8 s)
