@@ -1,0 +1,10 @@
+Online Bin Packing: Bounds, Certificates and Limits
+Copyright 2026 Karyamsetty Martin
+
+Licensed under the Apache License, Version 2.0 (see LICENSE). The paper, the
+documents under docs/, the certificates and states under data/ and the logs
+under results/ are licensed under CC BY 4.0 (see LICENSE-DOCS.md).
+
+This repository redistributes MathJax (paper/mathjax-svg.js),
+Copyright The MathJax Consortium, licensed under the Apache License,
+Version 2.0.

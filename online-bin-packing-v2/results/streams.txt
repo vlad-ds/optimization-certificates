@@ -1,0 +1,15 @@
+harmonic phases (OPT=384) 1536 items 602 bins weight floor 603 additive allowance ceiling 292
+v2 binding phases (OPT=64) 320 items 101 bins weight floor 100 additive allowance ceiling 60
+HvS table 6 row 1 (OPT=48) 3264 items 80 bins weight floor 75 additive allowance ceiling 51
+HvS table 6 row 2 (OPT=48) 3168 items 74 bins weight floor 74 additive allowance ceiling 21
+HvS table 6 row 3 (OPT=48) 3216 items 74 bins weight floor 75 additive allowance ceiling 49
+v1 binding phases 1200 items 131 bins weight floor 125 additive allowance ceiling 281
+Heydrich-van Stee sizes ascending 1440 items 668 bins weight floor 668 additive allowance ceiling 42
+Heydrich-van Stee sizes descending 1440 items 668 bins weight floor 668 additive allowance ceiling 42
+threshold stress 2800 items 788 bins weight floor 791 additive allowance ceiling 963
+uniform 2000 items 1256 bins weight floor 1295 additive allowance ceiling 14768
+tiny bands 2300 items 25 bins weight floor 19 additive allowance ceiling 515
+endpoints 4414 items 1558 bins weight floor 1118 additive allowance ceiling 44338
+reverse endpoints 4414 items 1582 bins weight floor 1117 additive allowance ceiling 44338
+HvS adaptive opener/complement 685 items 435 bins weight floor 436 additive allowance ceiling 22
+v1 tiny calibration 76 pools 6384 items 181 bins weight floor 142 additive allowance ceiling 714
