@@ -1,0 +1,15 @@
+Kron starting
+Kron exit 0 16.54 seconds
+Data262144 starting
+Data262144 exit 0 26.29 seconds
+Analytic starting
+Analytic exit 0 5.31 seconds
+Main262144 starting
+Main262144 exit 0 212.15 seconds
+Axioms262144 starting
+'C1aUpper.c1a_upper_262144' depends on axioms: [propext, Classical.choice, Quot.sound]
+C1aUpper/Axioms262144.lean:3:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+'C1aUpper.c1a_upper_lt_pr418' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axioms262144 exit 0 5.99 seconds

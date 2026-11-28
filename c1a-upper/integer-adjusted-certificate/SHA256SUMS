@@ -1,0 +1,13 @@
+8e5c16d5c0cf076095460b34937762855e1f4488c281e0f88fc0f39ba6567129  ./README.md
+686fa1af1e519faee4fc08a4afafacbc698f1c255edfbdf0bfadbbc75a16a4a7  ./dyadic-gmp-receipt.json
+ade048f3ea467686bbc02140b3036a9efddbd882630347e9e3791feb87f005b8  ./lean/C1aUpper/Analytic.lean
+b0019f407f748e2dd14ddcb96b1137faa853b007584316e16cad8220b9105654  ./lean/C1aUpper/Axioms262144.lean
+ac96e2f537f1865b5aaa7da91ec11aec277e4e20f119015559492bb7faa60960  ./lean/C1aUpper/Data262144.lean
+1a76d034ac5cc2e5a8a420f19e3ed867253595a548a46e0ec4aef7b0ded4357c  ./lean/C1aUpper/Kron.lean
+c2a240e2a7b34b0d12d6da6e2abe20e8789f4255778b42f898a29f8de46888d6  ./lean/C1aUpper/Main262144.lean
+8430700910c368f73a25b9b6a92e3d2cf9d844f777bbf102b3ac03baf988f1c6  ./lean/LICENSE-Kirschenman
+9fa85399b414a507de68de9bb5b72a82f432abc8fcdab90b749316fec8fb6a40  ./lean/build-receipt.txt
+9980a06d192ab5f849b463fd2bef2a183082baa548f7c628551b1c204d4de7d5  ./lean/replay.sh
+9dc5ef597b4b55caff47325021a3a1d81fefdd0d1ba61748b745e79c9421303e  ./polish-gmp-receipt.json
+df61459ea51c4b47f1ea94f16c46afe7a7d36e39c99de2dddb8321ead45572da  ./verify.py
+bc90d9265c40b5d5757f9552d8e80b88405bb2cd24bbbac6386a93f6fe9717a5  ./weight-adjustments.i64.gz
